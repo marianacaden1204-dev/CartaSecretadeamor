@@ -1,0 +1,1353 @@
+<html lang="es">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra pequeña carta ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+
+--rojo:#b32048;
+--rojoOscuro:#8f1638;
+--rosa:#ffe9ef;
+--rosa2:#ffd8e3;
+--blanco:#ffffff;
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+
+font-family:"Quicksand",sans-serif;
+
+width:100%;
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+
+linear-gradient(
+135deg,
+#fff8f9,
+#ffeef3,
+#ffdfe8,
+#ffd3df
+);
+
+position:relative;
+
+}
+
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+left:-20%;
+top:-20%;
+
+width:140%;
+height:140%;
+
+background:
+
+radial-gradient(circle,#ffffff66 2px,transparent 2px);
+
+background-size:45px 45px;
+
+animation:bgMove 35s linear infinite;
+
+opacity:.5;
+
+z-index:0;
+
+}
+
+@keyframes bgMove{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-350px);
+
+}
+
+}
+
+/*==============================
+CORAZONES FLOTANDO
+==============================*/
+
+#floating-hearts{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:1;
+
+}
+
+.floating-heart{
+
+position:absolute;
+
+bottom:-50px;
+
+font-size:20px;
+
+animation:floatHeart linear forwards;
+
+opacity:.9;
+
+}
+
+@keyframes floatHeart{
+
+0%{
+
+transform:
+translateY(0)
+scale(.7);
+
+opacity:0;
+
+}
+
+10%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg)
+scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+
+.screen{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+animation:fade .8s;
+
+z-index:5;
+
+}
+
+.screen.active{
+
+display:flex;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:scale(.95);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+
+
+.card{
+
+width:92%;
+
+max-width:520px;
+
+padding:45px;
+
+border-radius:35px;
+
+background:
+
+rgba(255,255,255,.72);
+
+backdrop-filter:blur(18px);
+
+box-shadow:
+
+0 20px 60px rgba(180,30,60,.15);
+
+border:
+
+1px solid rgba(255,255,255,.6);
+
+text-align:center;
+
+}
+
+
+#heart{
+
+width:155px;
+
+margin-bottom:25px;
+
+animation:heartbeat 2s infinite;
+
+filter:
+
+drop-shadow(0 0 18px rgba(255,0,80,.25));
+
+}
+
+@keyframes heartbeat{
+
+0%{transform:scale(1);}
+15%{transform:scale(1.08);}
+30%{transform:scale(1);}
+45%{transform:scale(1.13);}
+60%{transform:scale(1);}
+100%{transform:scale(1);}
+
+}
+
+/*==============================
+TÍTULOS
+==============================*/
+
+h1{
+
+font-family:
+
+"Playfair Display",serif;
+
+font-size:42px;
+
+font-style:italic;
+
+font-weight:700;
+
+color:var(--rojoOscuro);
+
+margin-bottom:12px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+line-height:1.8;
+
+color:#7d4b58;
+
+margin-bottom:28px;
+
+}
+/*==============================
+DISPLAY CONTRASEÑA
+==============================*/
+
+.display{
+
+height:72px;
+
+background:white;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:32px;
+
+font-weight:bold;
+
+letter-spacing:10px;
+
+color:var(--rojoOscuro);
+
+margin-bottom:28px;
+
+box-shadow:
+
+0 10px 25px rgba(180,30,60,.12);
+
+}
+
+/*==============================
+TECLADO
+==============================*/
+
+.keyboard{
+
+display:grid;
+
+grid-template-columns:repeat(3,78px);
+
+justify-content:center;
+
+gap:14px;
+
+}
+
+.keyboard button{
+
+width:78px;
+
+height:78px;
+
+border:none;
+
+border-radius:22px;
+
+cursor:pointer;
+
+font-size:23px;
+
+font-weight:700;
+
+font-family:"Quicksand",sans-serif;
+
+background:
+
+linear-gradient(
+180deg,
+#ffffff,
+#ffe4eb
+);
+
+color:var(--rojoOscuro);
+
+box-shadow:
+
+0 10px 25px rgba(180,20,60,.15);
+
+transition:.25s;
+
+}
+
+.keyboard button:hover{
+
+transform:
+translateY(-4px)
+scale(1.05);
+
+}
+
+.keyboard button:active{
+
+transform:scale(.92);
+
+}
+
+.keyboard div{
+
+width:78px;
+
+height:78px;
+
+}
+
+/*==============================
+REGALO
+==============================*/
+
+#gift{
+
+font-size:95px;
+
+cursor:pointer;
+
+margin-bottom:20px;
+
+animation:giftFloat 2s ease-in-out infinite;
+
+transition:.3s;
+
+}
+
+#gift:hover{
+
+transform:scale(1.1);
+
+}
+
+@keyframes giftFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+#giftTitle{
+
+font-family:"Playfair Display",serif;
+
+font-size:36px;
+
+font-style:italic;
+
+color:var(--rojoOscuro);
+
+margin-bottom:10px;
+
+}
+
+.giftSub{
+
+font-size:18px;
+
+color:#8d5565;
+
+}
+
+
+
+.letter{
+
+width:90%;
+
+max-width:760px;
+
+height:84vh;
+
+overflow-y:auto;
+
+background:white;
+
+border-radius:28px;
+
+padding:45px;
+
+box-shadow:
+
+0 20px 55px rgba(0,0,0,.15);
+
+line-height:2;
+
+position:relative;
+
+animation:
+
+letterDrop 1s ease;
+
+}
+
+@keyframes letterDrop{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(-80px)
+scale(.95);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+
+.letter h2{
+
+font-family:"Playfair Display",serif;
+
+font-size:38px;
+
+text-align:center;
+
+color:var(--rojoOscuro);
+
+font-style:italic;
+
+margin-bottom:10px;
+
+}
+
+.letter h3{
+
+text-align:center;
+
+font-size:18px;
+
+color:#8d5565;
+
+margin-bottom:35px;
+
+font-weight:600;
+
+}
+
+#typing{
+
+white-space:pre-wrap;
+
+font-size:20px;
+
+line-height:2;
+
+color:#4b4b4b;
+
+}
+
+#signature{
+
+margin-top:45px;
+
+text-align:center;
+
+font-family:"Playfair Display",serif;
+
+font-size:24px;
+
+color:var(--rojoOscuro);
+
+opacity:0;
+
+transition:1.2s;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="floating-hearts"></div>
+<!-- =========================
+PANTALLA CONTRASEÑA
+========================= -->
+
+<div class="screen active" id="passwordScreen">
+
+<div class="card">
+
+<img src="corazon.png" id="heart">
+
+<h1>Nuestra pequeña carta ❤️</h1>
+
+<p class="subtitle">
+
+Solo quien conoce la fecha más importante podrá abrirla...
+
+</p>
+
+<div class="display" id="display">
+
+♡ ♡ ♡ ♡ ♡ ♡
+
+</div>
+
+<div class="keyboard">
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+
+<button onclick="erase()">⌫</button>
+
+<button onclick="press('0')">0</button>
+
+<button onclick="clearPassword()">✕</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="screen" id="giftScreen">
+
+<div class="card">
+
+<div id="gift">
+
+🎁
+
+</div>
+
+<h2 id="giftTitle">
+
+Lo lograste ❤️
+
+</h2>
+
+<p class="giftSub">
+
+Haz clic sobre el regalo para descubrir la sorpresa.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="screen" id="letterScreen">
+
+<div class="letter">
+
+<h2>
+
+💌 Mi Futuro Esposo
+
+</h2>
+
+<h3>
+
+28 de junio de 2026
+
+</h3>
+
+<div id="typing">
+
+</div>
+
+<div id="signature">
+
+Con muchísimo amor ❤️
+
+<br><br>
+
+<b>Mariana</b>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+const password="071126";
+
+let input="";
+
+const display=document.getElementById("display");
+
+const music=document.getElementById("music");
+
+const gift=document.getElementById("gift");
+
+const typing=document.getElementById("typing");
+
+const signature=document.getElementById("signature");
+
+function updateDisplay(){
+
+let hearts="";
+
+for(let i=0;i<6;i++){
+
+if(i<input.length){
+
+hearts+="❤️ ";
+
+}else{
+
+hearts+="♡ ";
+
+}
+
+}
+
+display.innerHTML=hearts;
+
+}
+
+function press(number){
+
+if(input.length>=6)return;
+
+input+=number;
+
+updateDisplay();
+
+if(input.length===6){
+
+if(input===password){
+
+document.getElementById("heart").style.animation=".55s heartbeat infinite";
+
+setTimeout(openGift,900);
+
+}else{
+
+setTimeout(()=>{
+
+alert("La fecha no es correcta ❤️");
+
+clearPassword();
+
+},600);
+
+}
+
+}
+
+}
+
+function erase(){
+
+if(input.length>0){
+
+input=input.slice(0,-1);
+
+updateDisplay();
+
+}
+
+}
+
+function clearPassword(){
+
+input="";
+
+updateDisplay();
+
+}
+
+function openGift(){
+
+document.getElementById("passwordScreen").classList.remove("active");
+
+document.getElementById("giftScreen").classList.add("active");
+
+music.volume=0;
+
+music.play();
+
+let volume=0;
+
+const fade=setInterval(()=>{
+
+if(volume<0.35){
+
+volume+=0.02;
+
+music.volume=volume;
+
+}else{
+
+clearInterval(fade);
+
+}
+
+},150);
+
+}
+
+gift.onclick=function(){
+
+document.getElementById("giftScreen").classList.remove("active");
+
+document.getElementById("letterScreen").classList.add("active");
+
+startTyping();
+
+};
+
+const letter=`
+
+Mi bb con esta carta quiero que sepas lo enamorada que estoy de ti, eles el niño de mis sueños y cada día te amoo másh.
+Desde que llegaste todooo mejoró, eles mi luz y mi lugar seguro.
+Me haces sentir amada, cuidada y respetada siempre, te agradezco por ser el mejor novio del mundo conmigo, me haces sentir de una forma que nunca antes había sentido.
+
+A tu lado estoy aprendiendo lo que es amar de la manera más hermosa, me haces querer ser mi mejor versión y espero ser la mejor novia del mundo para ti. Gracias por estar siempre conmigo, por darme tu tiempo, tu compresión, tu atención, tu paciencia y tu amor tan hermoso.
+
+Es inexplicable lo mucho que te amo y quiero que siempre lo recuerdes, TE AMOO, te amo como no tienes idea. Eres mi alegría y la razón de mi vida.
+
+Te amo millones mi Bebétito. ♡
+
+`;
+
+let index=0;
+
+function startTyping(){
+
+typing.innerHTML="";
+
+index=0;
+
+write();
+
+}
+
+function write(){
+
+if(index<letter.length){
+
+typing.innerHTML+=letter.charAt(index);
+
+index++;
+
+typing.scrollTop=typing.scrollHeight;
+
+setTimeout(write,28);
+
+}else{
+
+signature.style.opacity="1";
+
+}
+
+}
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="floating-heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🤍";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(6+Math.random()*6)+"s";
+
+heart.style.fontSize=(16+Math.random()*18)+"px";
+
+document.getElementById("floating-hearts").appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},12000);
+
+}
+
+setInterval(createHeart,450);
+
+updateDisplay();
+
+</script>
+
+</body>
+
+</html>
+<style>
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:-120%;
+
+left:-60%;
+
+width:60%;
+
+height:320%;
+
+background:linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.45),
+
+transparent
+
+);
+
+transform:rotate(25deg);
+
+animation:shine 7s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-80%;
+
+}
+
+100%{
+
+left:170%;
+
+}
+
+}
+
+
+.flash{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:white;
+
+opacity:0;
+
+pointer-events:none;
+
+z-index:9999;
+
+}
+
+.flash.active{
+
+animation:flashEffect .7s;
+
+}
+
+@keyframes flashEffect{
+
+0%{
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:.95;
+
+}
+
+100%{
+
+opacity:0;
+
+}
+
+}
+
+
+
+#gift{
+
+user-select:none;
+
+filter:
+
+drop-shadow(0 0 20px rgba(255,80,120,.35));
+
+}
+
+#gift:hover{
+
+animation:
+
+giftFloat 1.5s ease-in-out infinite,
+
+shake .4s;
+
+}
+
+@keyframes shake{
+
+0%{transform:rotate(0deg);}
+25%{transform:rotate(-5deg);}
+50%{transform:rotate(5deg);}
+75%{transform:rotate(-5deg);}
+100%{transform:rotate(0deg);}
+
+}
+
+
+
+.letter{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#fff,
+
+#fffdfd,
+
+#fff8fa
+
+);
+
+}
+
+
+
+#typing::first-letter{
+
+font-size:38px;
+
+font-family:"Playfair Display",serif;
+
+color:#b32048;
+
+}
+
+/* Selección */
+
+::selection{
+
+background:#ffb8cb;
+
+color:#7a1430;
+
+}
+
+
+#signature{
+
+transform:translateY(20px);
+
+}
+
+#signature.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+/* Pulso del corazón */
+
+.fastBeat{
+
+animation:.55s heartbeat infinite!important;
+
+}
+
+
+.card{
+
+animation:appear .8s ease;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+@keyframes appear{
+
+0%{
+
+opacity:0;
+
+transform:
+
+translateY(25px)
+scale(.95);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+
+translateY(0)
+scale(1);
+
+}
+
+}
+
+/* Brillo del corazón */
+
+#heart{
+
+transition:.5s;
+
+}
+
+#heart:hover{
+
+transform:
+
+scale(1.08);
+
+filter:
+
+drop-shadow(0 0 25px rgba(255,70,120,.55));
+
+}
+
+/* Título */
+
+h1,h2{
+
+user-select:none;
+
+}
+
+/* Carta */
+
+.letter{
+
+animation:
+
+letterShow 1s ease;
+
+}
+
+@keyframes letterShow{
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}
+
+/* Fondo romántico */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+radial-gradient(circle at top right,
+rgba(255,255,255,.25),
+transparent 40%),
+
+radial-gradient(circle at bottom left,
+rgba(255,180,200,.25),
+transparent 40%);
+
+pointer-events:none;
+
+z-index:0;
+
+}
+
+/* Botones */
+
+.keyboard button{
+
+transition:
+
+.25s,
+
+box-shadow .35s;
+
+}
+
+.keyboard button:hover{
+
+box-shadow:
+
+0 15px 35px rgba(180,20,60,.28);
+
+}
+
+/* Scroll bonito */
+
+.letter::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+.letter::-webkit-scrollbar-track{
+
+background:#fff2f6;
+
+border-radius:20px;
+
+}
+
+.letter::-webkit-scrollbar-thumb{
+
+background:#d87a95;
+
+border-radius:20px;
+
+}
+
+/* Firma */
+
+#signature b{
+
+font-size:32px;
+
+color:#b32048;
+
+}
+
+/* Cursor escribiendo */
+
+.cursor{
+
+display:inline-block;
+
+width:2px;
+
+height:22px;
+
+background:#b32048;
+
+margin-left:3px;
+
+animation:blink .8s infinite;
+
+vertical-align:middle;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:0;
+
+}
+
+}
